@@ -1,6 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <RootNamespace>AiEngineeringCourse.Shared</RootNamespace>
-  </PropertyGroup>
-  <!-- Packages are added with `dotnet add package` (see README, Setup) so you get current versions. -->
-</Project>

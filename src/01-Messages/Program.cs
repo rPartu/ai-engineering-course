@@ -1,4 +1,4 @@
-using AiEngineeringCourse.Shared;
+using AiEngineeringCourse.Infrastructure.AI;
 using Microsoft.Extensions.AI;
 
 // Module 1: messages and structured outputs.

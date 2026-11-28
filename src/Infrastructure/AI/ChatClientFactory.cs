@@ -1,7 +1,7 @@
 using Microsoft.Extensions.AI;
 using OllamaSharp;
 
-namespace AiEngineeringCourse.Shared;
+namespace AiEngineeringCourse.Infrastructure.AI;
 
 /// <summary>
 /// The single place every module gets its IChatClient from.

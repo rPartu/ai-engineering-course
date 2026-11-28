@@ -11,7 +11,7 @@ the paid API, so I read them and rewrite each exercise here.
 
 | Path | What |
 |---|---|
-| `src/Shared` | `ChatClientFactory`: the one place the `IChatClient` is built |
+| `src/Infrastructure` | `AI/ChatClientFactory`: the one place the `IChatClient` is built |
 | `src/01-Messages` | Messages, multi-turn, structured outputs |
 | `src/02-ToolUse` | Tool loop by hand, then `UseFunctionInvocation()` *(to add)* |
 | `src/03-Streaming` | `GetStreamingResponseAsync()`, Ollama prompt-reuse timing *(to add)* |
@@ -23,8 +23,8 @@ Needs the .NET 10 SDK and [Ollama](https://ollama.com).
 
 ```bash
 ollama pull llama3.2
-dotnet add src/Shared package Microsoft.Extensions.AI
-dotnet add src/Shared package OllamaSharp
+dotnet add src/Infrastructure package Microsoft.Extensions.AI
+dotnet add src/Infrastructure package OllamaSharp
 dotnet run --project src/01-Messages
 ```
 
