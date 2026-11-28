@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shared/Shared.csproj" />
+    <Project Path="src/01-Messages/01-Messages.csproj" />
+  </Folder>
+</Solution>
