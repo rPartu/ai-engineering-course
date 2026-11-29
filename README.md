@@ -1,10 +1,13 @@
 # ai-engineering-course
 
+[![build](https://github.com/rPartu/ai-engineering-course/actions/workflows/build.yml/badge.svg)](https://github.com/rPartu/ai-engineering-course/actions/workflows/build.yml)
+
 Exercises from my AI engineering learning path, written in C# with
 [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai) (`IChatClient`)
 against a local Ollama model.
 
-The first course is Anthropic Academy's *Building with the Claude API*. Its notebooks are Python and call
+The first course is Anthropic Academy's
+[*Building with the Claude API*](https://anthropic.skilljar.com/claude-with-the-anthropic-api). Its notebooks are Python and call
 the paid API, so I read them and rewrite each exercise here.
 
 ## Layout
@@ -15,6 +18,7 @@ the paid API, so I read them and rewrite each exercise here.
 | `src/01-Messages` | Messages, multi-turn, structured outputs |
 | `src/02-ToolUse` | Tool loop by hand, then `UseFunctionInvocation()` *(to add)* |
 | `src/03-Streaming` | `GetStreamingResponseAsync()`, Ollama prompt-reuse timing |
+| `src/04-PromptEvaluation` | Test datasets, running a prompt over them, model- and code-based grading |
 | `notes/` | One short note per module: what I learned, what surprised me |
 
 ## Setup
@@ -37,6 +41,26 @@ next to every module. Override them without editing the file:
 | `Ollama:Model` | `qwen3.5:4b` | `Ollama__Model` | `--Ollama:Model=...` |
 
 For example: `dotnet run --project src/01-Messages -- --Ollama:Model=llama3.2`.
+
+Thinking is off by default (`ReasoningEffort.None` in `ChatClientHostingExtensions`): qwen3.5 can spend
+Ollama's whole token budget reasoning and return an empty answer. A request can turn it back on by
+setting `ChatOptions.Reasoning`.
+
+## Running the prompt evaluation
+
+Module 4 runs a prompt over the test cases in
+[`src/04-PromptEvaluation/dataset.json`](src/04-PromptEvaluation/dataset.json) and scores each answer:
+
+```bash
+dotnet run --project src/04-PromptEvaluation
+```
+
+To have the model write a fresh set of test cases, run it with `--GenerateDataset=true`. It prints a JSON
+array to review and paste into `dataset.json`; the eval itself never overwrites the file.
+
+```bash
+dotnet run --project src/04-PromptEvaluation -- --GenerateDataset=true
+```
 
 ## License
 

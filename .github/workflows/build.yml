@@ -15,3 +15,4 @@ jobs:
           global-json-file: global.json
       - run: dotnet restore
       - run: dotnet build --no-restore --configuration Release
+      - run: dotnet format --verify-no-changes --no-restore

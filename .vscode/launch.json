@@ -1,15 +1,26 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
+        {
+            "name": "C#: 01-Messages",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}\\src\\01-Messages\\01-Messages.csproj",
+            "launchConfigurationId": "TargetFramework=;01-Messages"
+        },
         {
             "name": "C#: 03-Streaming",
             "type": "dotnet",
             "request": "launch",
             "projectPath": "${workspaceFolder}\\src\\03-Streaming\\03-Streaming.csproj",
             "launchConfigurationId": "TargetFramework=;03-Streaming"
+        },
+        {
+            "name": "C#: 04-PromptEvaluation",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}\\src\\04-PromptEvaluation\\04-PromptEvaluation.csproj",
+            "launchConfigurationId": "TargetFramework=;04-PromptEvaluation"
         }
     ]
 }

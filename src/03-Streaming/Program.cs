@@ -1,4 +1,5 @@
 using AiEngineeringCourse.Infrastructure.AI;
+
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
