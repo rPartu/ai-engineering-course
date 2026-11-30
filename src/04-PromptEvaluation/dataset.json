@@ -1,11 +1,14 @@
 [
   {
-    "task": "Write a Python function that extracts all IP addresses from a given text containing multiple IPv4 addresses separated by commas, converting them into a list of integers."
+    "task": "Write a C# method that extracts all IP addresses from a given text containing multiple IPv4 addresses separated by commas, converting them into a list of integers.",
+    "format": "csharp"
   },
   {
-    "task": "Construct a JSON object representing an AWS EC2 instance configuration with fields 'region', 'instance_type', 'availability_zone', and 'status', where status is derived based on whether the instance_type starts with 't'."
+    "task": "Construct a JSON object representing an AWS EC2 instance configuration with fields 'region', 'instance_type', 'availability_zone', and 'status', where status is derived based on whether the instance_type starts with 't'.",
+    "format": "json"
   },
   {
-    "task": "Provide a regex pattern that matches valid Amazon S3 bucket names, which must start and end with a lowercase letter, contain only lowercase letters, numbers, or hyphens, and have a length between 3 and 63 characters."
+    "task": "Provide a regex pattern that matches valid Amazon S3 bucket names, which must start and end with a lowercase letter, contain only lowercase letters, numbers, or hyphens, and have a length between 3 and 63 characters.",
+    "format": "regex"
   }
 ]

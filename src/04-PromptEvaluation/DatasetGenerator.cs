@@ -1,3 +1,6 @@
+using System.Text.Encodings.Web;
+using System.Text.Json;
+
 using Microsoft.Extensions.AI;
 
 namespace AiEngineeringCourse.PromptEvaluation;
@@ -8,38 +11,30 @@ internal static class DatasetGenerator
 {
     private const string Prompt = """
         I need test cases for evaluating a prompt that writes small pieces of code for AWS work.
-        Each test case is a task whose answer is exactly one of: a Python function, a JSON object, or a regular expression.
+        Each test case is a task whose answer is exactly one of: a C# method, a JSON object, or a regular expression.
 
         Rules:
         * Each task must be solvable with a short answer, a few lines at most.
         * Mix the three answer types.
-        * Reply with a JSON array only, one object per task, in this shape:
-
-        ```json
-        [
-          { "task": "What needs to be written" }
-        ]
-        ```
+        * Each task says what needs to be written.
+        * Each task's format is the answer type it expects: csharp, json or regex.
 
         Write 3 tasks.
         """;
 
     public static async Task<string> GenerateAsync(IChatClient client)
     {
-        // Prefill the assistant turn with an opening fence and stop on the closing one,
-        // so the reply is just the JSON array. Ollama models may not honour the prefill.
-        List<ChatMessage> messages =
-        [
-            new(ChatRole.User, Prompt),
-            new(ChatRole.Assistant, "```json"),
-        ];
+        // GetResponseAsync<T> sends the JSON schema of List<TestCase> as the response format,
+        // so Ollama can only produce a matching array: no code fences, no truncated objects.
+        var response = await client.GetResponseAsync<List<TestCase>>(Prompt, JsonSerializerOptions.Web);
 
-        var options = new ChatOptions
-        {
-            StopSequences = ["```"],
-        };
-
-        var response = await client.GetResponseAsync(messages, options);
-        return response.Text;
+        return JsonSerializer.Serialize(response.Result, IndentedJson);
     }
+
+    // Relaxed escaping keeps quotes and backticks readable for pasting into dataset.json.
+    private static readonly JsonSerializerOptions IndentedJson = new(JsonSerializerOptions.Web)
+    {
+        WriteIndented = true,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
 }

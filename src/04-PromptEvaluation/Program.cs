@@ -40,22 +40,31 @@ foreach (var result in results)
 {
     Console.WriteLine($"Test case: {result.TestCase.Task}");
     Console.WriteLine($"Prompt output: {result.PromptOutput}");
-    Console.WriteLine($"Score: {result.Score}");
+    Console.WriteLine($"Reasoning: {result.Grading.Reasoning}");
+    Console.WriteLine($"Strengths: {string.Join(", ", result.Grading.Strengths)}");
+    Console.WriteLine($"Weaknesses: {string.Join(", ", result.Grading.Weaknesses)}");
+    Console.WriteLine($"Model score: {result.ModelScore}, code score: {result.CodeScore}, score: {result.Score}");
     Console.WriteLine();
 }
+
+var averageScore = results.Average(r => r.Score);
+Console.WriteLine($"Average score: {averageScore}");
 
 // TODO (course): report the average score and compare prompt versions.
 
 async Task<EvalResult> RunTestCaseAsync(TestCase testCase)
 {
     var promptOutput = await RunPromptAsync(testCase);
-    return new EvalResult(testCase, promptOutput, GradeOutput(promptOutput, testCase));
+    var grading = await ModelGrader.GradeAsync(client, testCase, promptOutput);
+    var codeScore = CodeGraders.Grade(promptOutput, testCase.Format);
+    return new EvalResult(testCase, promptOutput, grading, codeScore);
 }
 
 async Task<string> RunPromptAsync(TestCase testCase)
 {
     var prompt = $"""
-        Please solve the following task:
+        Please solve the following task and try to be as concise as possible. Only return the answer, no explanations.
+        Answer with {Describe(testCase.Format)} only.
 
         {testCase.Task}
         """;
@@ -64,12 +73,18 @@ async Task<string> RunPromptAsync(TestCase testCase)
     return response.Text;
 }
 
-// TODO (course): grade each output — model-based grader and code-based checks.
-static int GradeOutput(string promptOutput, TestCase testCase)
+static string Describe(SolutionFormat format) => format switch
 {
-    return 10;
+    SolutionFormat.CSharp => "C# code",
+    SolutionFormat.Json => "a JSON object",
+    SolutionFormat.Regex => "a regular expression pattern",
+    _ => throw new ArgumentOutOfRangeException(nameof(format), format, "Unknown solution format."),
+};
+
+// The final score averages the model grade (is it right?) and the code grade (does it parse?).
+internal sealed record EvalResult(TestCase TestCase, string PromptOutput, GradingResult Grading, int CodeScore)
+{
+    public int ModelScore => Grading.Score;
+
+    public double Score => (ModelScore + CodeScore) / 2.0;
 }
-
-internal sealed record TestCase(string Task);
-
-internal sealed record EvalResult(TestCase TestCase, string PromptOutput, int Score);
