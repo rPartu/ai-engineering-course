@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace AiEngineeringCourse.PromptEvaluation;
+namespace AiEngineeringCourse.PromptEvaluation.Dataset;
 
 // The answer type a test case expects; the code graders check the output parses as it.
 // Written in lowercase in dataset.json, and the generator's schema only allows these values.

@@ -1,10 +1,12 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
+using AiEngineeringCourse.PromptEvaluation.Dataset;
+
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace AiEngineeringCourse.PromptEvaluation;
+namespace AiEngineeringCourse.PromptEvaluation.Grading;
 
 // Code-based graders: check that the answer is valid syntax for the format the test case asks for.
 // They don't check that the answer is right (the model grader does that), only that it parses:

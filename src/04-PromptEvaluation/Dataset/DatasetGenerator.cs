@@ -3,7 +3,7 @@ using System.Text.Json;
 
 using Microsoft.Extensions.AI;
 
-namespace AiEngineeringCourse.PromptEvaluation;
+namespace AiEngineeringCourse.PromptEvaluation.Dataset;
 
 // Generates the eval dataset with the model. Run once with --GenerateDataset=true,
 // review the output and paste it into dataset.json; the eval itself then reuses that file.

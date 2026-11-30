@@ -1,8 +1,10 @@
 using System.Text.Json;
 
+using AiEngineeringCourse.PromptEvaluation.Dataset;
+
 using Microsoft.Extensions.AI;
 
-namespace AiEngineeringCourse.PromptEvaluation;
+namespace AiEngineeringCourse.PromptEvaluation.Grading;
 
 // Model-based grader: asks the model whether the output actually solves the task.
 // It complements the code graders, which only check that the output parses.
@@ -32,6 +34,3 @@ internal static class ModelGrader
             : new GradingResult([], [], $"Could not parse the grader's reply: {response.Text}", 0);
     }
 }
-
-// Score comes last so the model writes its reasoning before it commits to a number.
-internal sealed record GradingResult(string[] Strengths, string[] Weaknesses, string Reasoning, int Score);

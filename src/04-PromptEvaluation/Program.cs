@@ -1,7 +1,8 @@
 using System.Text.Json;
 
 using AiEngineeringCourse.Infrastructure.AI;
-using AiEngineeringCourse.PromptEvaluation;
+using AiEngineeringCourse.PromptEvaluation.Dataset;
+using AiEngineeringCourse.PromptEvaluation.Grading;
 
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
