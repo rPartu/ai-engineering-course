@@ -21,6 +21,13 @@
             "request": "launch",
             "projectPath": "${workspaceFolder}\\src\\04-PromptEvaluation\\04-PromptEvaluation.csproj",
             "launchConfigurationId": "TargetFramework=;04-PromptEvaluation"
+        },
+        {
+            "name": "C#: 05-PromptEngineering",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}\\src\\05-PromptEngineering\\05-PromptEngineering.csproj",
+            "launchConfigurationId": "TargetFramework=;05-PromptEngineering"
         }
     ]
 }

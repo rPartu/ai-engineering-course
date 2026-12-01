@@ -1,0 +1,47 @@
+[
+  {
+    "scenario": "An average female athlete seeking muscle gain with no dietary restrictions.",
+    "promptInputs": {
+      "height": "165 cm",
+      "weight": "65 kg",
+      "goal": "Build muscle mass",
+      "restrictions": "None"
+    },
+    "solutionCriteria": [
+      "The meal plan contains approximately 5 meals spread throughout the day.",
+      "Protein intake is elevated (2.0g/kg) to support muscle growth.",
+      "Complex carbohydrates are prioritized in breakfast and lunch for energy.",
+      "The total caloric content suggests a surplus suitable for an active female."
+    ]
+  },
+  {
+    "scenario": "An endurance-focused male athlete with diabetes who needs carbohydrate control and blood sugar monitoring.",
+    "promptInputs": {
+      "height": "185 cm",
+      "weight": "80 kg",
+      "goal": "Maintain marathon training performance",
+      "restrictions": "Type 2 diabetes, no refined sugars"
+    },
+    "solutionCriteria": [
+      "No meals contain added refined sugars or simple carbs (e.g., white bread, soda).",
+      "Fiber-rich vegetables and low-glycemic fruits are included.",
+      "The distribution of calories aligns with steady-state endurance fueling rather than bulk building.",
+      "Portion sizes reflect the athlete's higher metabolic needs based on weight."
+    ]
+  },
+  {
+    "scenario": "A professional bodybuilder traveling away from home, unable to cook, who must follow a strict vegan diet.",
+    "promptInputs": {
+      "height": "170 cm",
+      "weight": "92 kg",
+      "goal": "Maintain peak physique while traveling",
+      "restrictions": "Vegan only, no cooking facilities"
+    },
+    "solutionCriteria": [
+      "All ingredients are easy to find in a typical convenience store or cafeteria.",
+      "The meal plan ensures complete amino acid profiles using legumes and quinoa/seitan.",
+      "Preparation steps require zero cooking (e.g., cold sandwiches, smoothies).",
+      "Total fat intake is managed to avoid excessive saturation despite vegan sources."
+    ]
+  }
+]

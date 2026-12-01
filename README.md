@@ -19,7 +19,12 @@ the paid API, so I read them and rewrite each exercise here.
 | `src/02-ToolUse` | Tool loop by hand, then `UseFunctionInvocation()` *(to add)* |
 | `src/03-Streaming` | `GetStreamingResponseAsync()`, Ollama prompt-reuse timing |
 | `src/04-PromptEvaluation` | Test datasets, running a prompt over them, model- and code-based grading |
+| `src/05-PromptEngineering` | Improving a prompt one technique at a time and scoring each version |
 | `notes/` | One short note per module: what I learned, what surprised me |
+
+Each module is a standalone snapshot of that point in the course, so lesson code (datasets, graders)
+is copied forward rather than shared. Only what every module needs, the `IChatClient` setup, lives in
+`src/Infrastructure`.
 
 ## Setup
 
@@ -61,6 +66,24 @@ array to review and paste into `dataset.json`; the eval itself never overwrites 
 ```bash
 dotnet run --project src/04-PromptEvaluation -- --GenerateDataset=true
 ```
+
+## Running the prompt engineering evals
+
+Module 5 improves a meal-plan prompt one technique at a time. Each version lives in
+[`MealPlanPrompts.cs`](src/05-PromptEngineering/Prompts/MealPlanPrompts.cs), and the evaluator scores
+them on the same dataset so you can see whether a change helped:
+
+```bash
+dotnet run --project src/05-PromptEngineering                  # every version, side by side
+dotnet run --project src/05-PromptEngineering -- --Prompt=v1   # one version, with outputs and grader notes
+dotnet run --project src/05-PromptEngineering -- --Runs=3      # repeat each version and show the score range
+```
+
+The outputs differ from run to run, so a single run can be misleading. Before deciding a new version
+is better, use `--Runs=3`: if two versions' score ranges overlap, the difference isn't real yet.
+
+`--GenerateDataset=true` prints a fresh dataset to paste into
+[`dataset.json`](src/05-PromptEngineering/dataset.json).
 
 ## License
 
