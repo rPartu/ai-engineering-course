@@ -16,7 +16,7 @@ the paid API, so I read them and rewrite each exercise here.
 |---|---|
 | `src/Infrastructure` | `AI/ChatClientHostingExtensions`: the one place the `IChatClient` is registered; shared `appsettings.json` |
 | `src/01-Messages` | Messages, multi-turn, structured outputs |
-| `src/02-ToolUse` | Tool loop by hand, then `UseFunctionInvocation()` *(to add)* |
+| `src/02-ToolUse` | Reminder assistant: tool functions and schemas, the tool loop by hand, then `UseFunctionInvocation()` |
 | `src/03-Streaming` | `GetStreamingResponseAsync()`, Ollama prompt-reuse timing |
 | `src/04-PromptEvaluation` | Test datasets, running a prompt over them, model- and code-based grading |
 | `src/05-PromptEngineering` | Improving a prompt one technique at a time and scoring each version |

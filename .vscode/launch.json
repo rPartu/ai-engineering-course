@@ -9,6 +9,13 @@
             "launchConfigurationId": "TargetFramework=;01-Messages"
         },
         {
+            "name": "C#: 02-ToolUse",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}\\src\\02-ToolUse\\02-ToolUse.csproj",
+            "launchConfigurationId": "TargetFramework=;02-ToolUse"
+        },
+        {
             "name": "C#: 03-Streaming",
             "type": "dotnet",
             "request": "launch",

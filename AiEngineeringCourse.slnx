@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Infrastructure/Infrastructure.csproj" />
     <Project Path="src/01-Messages/01-Messages.csproj" />
+    <Project Path="src/02-ToolUse/02-ToolUse.csproj" />
     <Project Path="src/03-Streaming/03-Streaming.csproj" />
     <Project Path="src/04-PromptEvaluation/04-PromptEvaluation.csproj" />
     <Project Path="src/05-PromptEngineering/05-PromptEngineering.csproj" />
