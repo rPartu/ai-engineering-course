@@ -1,4 +1,5 @@
 using AiEngineeringCourse.Infrastructure.AI;
+using AiEngineeringCourse.ToolUse.Tools;
 
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,12 +19,62 @@ builder.AddOllamaChatClient();
 using var host = builder.Build();
 var client = host.Services.GetRequiredService<IChatClient>();
 
-List<ChatMessage> history = [];
+// TODO (course): tool functions - get_current_datetime (Tools/GetCurrentDateTimeTool), add_duration_to_datetime, set_reminder.
+var tools = new[] { GetCurrentDateTimeTool.GetTool() }.ToDictionary(t => t.Name);
 
-// TODO (course): tool functions - get_current_datetime, add_duration_to_datetime, set_reminder.
-// TODO (course): tool schemas - describe each tool to the model (ChatOptions.Tools).
-// TODO (course): handling message blocks - read the FunctionCallContent the model returns.
-// TODO (course): sending tool results - run the tool and reply with FunctionResultContent.
-// TODO (course): multi-turn - write the tool loop by hand until the model stops asking for tools.
+List<ChatMessage> messages = [];
+messages.Add(new ChatMessage(ChatRole.User, "What is the exact time, formatted as HH:MM:SS?"));
+var chatOptions = new ChatOptions
+{
+    Tools = [.. tools.Values]
+};
+// A small model can keep asking for tools, so cap the rounds like UseFunctionInvocation() does.
+const int MaxToolRounds = 10;
+var toolRounds = 0;
+
+var response = await client.GetResponseAsync(messages, chatOptions);
+messages.AddMessages(response);
+
+while (response.Messages.Any(m => m.Contents.OfType<FunctionCallContent>().Any()) && toolRounds < MaxToolRounds)
+{
+    toolRounds++;
+    var toolCalls = response.Messages.SelectMany(m => m.Contents).OfType<FunctionCallContent>();
+    List<AIContent> functionResultContents = [];
+    foreach (var toolCall in toolCalls)
+    {
+        // A tool call carries no text, so print the call itself: which tool and with what arguments.
+        var arguments = string.Join(", ", (toolCall.Arguments ?? new Dictionary<string, object?>()).Select(a => $"{a.Key}={a.Value}"));
+        Console.WriteLine($"Tool call: {toolCall.Name}({arguments})");
+
+        if (!tools.TryGetValue(toolCall.Name, out var tool))
+        {
+            functionResultContents.Add(new FunctionResultContent(toolCall.CallId, $"Error: {toolCall.Name} not found."));
+            continue;
+        }
+
+        try
+        {
+            var result = await tool.InvokeAsync(new AIFunctionArguments(toolCall.Arguments));
+            functionResultContents.Add(new FunctionResultContent(toolCall.CallId, result));
+        }
+        catch (Exception ex)
+        {
+            functionResultContents.Add(new FunctionResultContent(toolCall.CallId, $"Error: {ex.Message}") { Exception = ex });
+        }
+    }
+
+    messages.Add(new ChatMessage(ChatRole.Tool, functionResultContents));
+
+    response = await client.GetResponseAsync(messages, chatOptions);
+    messages.AddMessages(response);
+}
+
+if (toolRounds == MaxToolRounds)
+{
+    Console.WriteLine($"Stopped after {MaxToolRounds} tool rounds without a final answer.");
+}
+
+Console.WriteLine($"Model response: {response.Text}");
+
 // TODO (course): multiple tools - the full reminder flow, then compare with UseFunctionInvocation().
 // TODO (course): fine-grained tool calling, text edit tool, web search tool.
