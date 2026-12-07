@@ -20,6 +20,7 @@ the paid API, so I read them and rewrite each exercise here.
 | `src/03-Streaming` | `GetStreamingResponseAsync()`, Ollama prompt-reuse timing |
 | `src/04-PromptEvaluation` | Test datasets, running a prompt over them, model- and code-based grading |
 | `src/05-PromptEngineering` | Improving a prompt one technique at a time and scoring each version |
+| `src/06-Caching` | Time to first token with a long system prompt, cold vs. cached, on Ollama |
 | `notes/` | One short note per module: what I learned, what surprised me |
 
 Each module is a standalone snapshot of that point in the course, so lesson code (datasets, graders)
@@ -84,6 +85,21 @@ is better, use `--Runs=3`: if two versions' score ranges overlap, the difference
 
 `--GenerateDataset=true` prints a fresh dataset to paste into
 [`dataset.json`](src/05-PromptEngineering/dataset.json).
+
+## Measuring prompt caching
+
+Module 6 sends the same long system prompt four times (cold, cached, prefix changed, cached again) and
+prints the time to first token for each. On Ollama the column to watch is `Prompt ms`; Ollama caches the
+prefix on its own while the model stays loaded.
+
+```bash
+dotnet run --project src/06-Caching               # one pass
+dotnet run --project src/06-Caching -- --Runs=5   # five passes, median per request
+```
+
+> [!NOTE]
+> To make the first request cold, the module unloads the configured Ollama model at the start of each
+> pass. Anything else using that model will have to wait for it to load again.
 
 ## License
 

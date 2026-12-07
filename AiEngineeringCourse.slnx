@@ -6,5 +6,6 @@
     <Project Path="src/03-Streaming/03-Streaming.csproj" />
     <Project Path="src/04-PromptEvaluation/04-PromptEvaluation.csproj" />
     <Project Path="src/05-PromptEngineering/05-PromptEngineering.csproj" />
+    <Project Path="src/06-Caching/06-Caching.csproj" />
   </Folder>
 </Solution>
